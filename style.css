@@ -41,3 +41,5 @@ section { padding: 4rem 1.5rem; max-width: 900px; margin: auto; }
   transition: transform .2s;
 }
 .card:hover { transform: translateY(-4px); }
+.links { display: flex; gap: 1.5rem; margin-top: 1rem; }
+.links a { color: #4f46e5; font-weight: 500; }
