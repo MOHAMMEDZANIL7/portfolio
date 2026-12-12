@@ -295,3 +295,12 @@ body.dark .card > a { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .card.reveal > *, .card.reveal .gallery a { transition: none; }
 }
+.card.reveal .gallery a:nth-child(odd) { transform: translateX(-90px); }
+.card.reveal .gallery a:nth-child(even) { transform: translateX(90px); }
+
+.card.reveal.visible .gallery a:nth-child(odd),
+.card.reveal.visible .gallery a:nth-child(even) { transform: none; }
+
+.card.reveal .gallery a {
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
