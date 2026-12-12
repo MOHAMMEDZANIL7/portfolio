@@ -24,7 +24,7 @@ const observer = new IntersectionObserver((entries) => {
     setTimeout(() => {
       el.classList.remove('reveal', 'visible');
       el.style.transitionDelay = '';
-    }, 2500);
+    }, 3500);
   });
 }, { threshold: 0.15 });
 

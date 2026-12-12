@@ -261,3 +261,37 @@ body.dark .card { background: #1e1e1e; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5)
 body.dark .card p { color: #bbb; }
 body.dark .card .tech { background: #2a2a4a; color: #a5b4fc; }
 body.dark .card > a { color: #fff; }
+.card.reveal {
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s ease;
+}
+
+.card.reveal > *,
+.card.reveal .gallery a {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card.reveal.visible > *,
+.card.reveal.visible .gallery a {
+  opacity: 1;
+  transform: none;
+}
+
+.card.reveal.visible > :nth-child(1) { transition-delay: 0.2s; }
+.card.reveal.visible > :nth-child(2) { transition-delay: 0.35s; }
+.card.reveal.visible > :nth-child(3) { transition-delay: 0.5s; }
+.card.reveal.visible > :nth-child(4) { transition-delay: 0.65s; }
+.card.reveal.visible > :nth-child(5) { transition-delay: 0.8s; }
+
+.card.reveal.visible .gallery a:nth-child(1) { transition-delay: 0.45s; }
+.card.reveal.visible .gallery a:nth-child(2) { transition-delay: 0.57s; }
+.card.reveal.visible .gallery a:nth-child(3) { transition-delay: 0.69s; }
+.card.reveal.visible .gallery a:nth-child(4) { transition-delay: 0.81s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card.reveal > *, .card.reveal .gallery a { transition: none; }
+}
