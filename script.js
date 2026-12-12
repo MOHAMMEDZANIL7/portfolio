@@ -54,3 +54,16 @@ document.querySelectorAll('.gallery').forEach(gallery => {
   gallery.append(prev, next);
   show(0);
 });
+const progressBar = document.getElementById('progress-bar');
+const backToTop = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const height = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (scrollTop / height) * 100 + '%';
+  backToTop.classList.toggle('show', scrollTop > 400);
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
