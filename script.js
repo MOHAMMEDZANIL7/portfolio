@@ -29,3 +29,28 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 targets.forEach(el => observer.observe(el));
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const slides = gallery.querySelectorAll('a');
+  let current = 0;
+
+  const prev = document.createElement('button');
+  prev.className = 'slide-btn prev';
+  prev.textContent = '‹';
+  prev.setAttribute('aria-label', 'Previous photo');
+
+  const next = document.createElement('button');
+  next.className = 'slide-btn next';
+  next.textContent = '›';
+  next.setAttribute('aria-label', 'Next photo');
+
+  function show(n) {
+    current = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+  }
+
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+
+  gallery.append(prev, next);
+  show(0);
+});
