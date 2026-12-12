@@ -4,17 +4,28 @@ toggle.addEventListener('click', () => {
   document.body.classList.toggle('dark');
   toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
 });
-const revealItems = document.querySelectorAll('section, .card');
+const targets = document.querySelectorAll(
+  '#hero h1, #hero p, section h2, section > h3, section > p, .card, .skill-list li, .edu-list li, .contact-form'
+);
 
-revealItems.forEach(item => item.classList.add('reveal'));
+targets.forEach(el => el.classList.add('reveal'));
 
 const observer = new IntersectionObserver((entries) => {
+  let i = 0;
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    el.style.transitionDelay = `${Math.min(i * 0.12, 0.9)}s`;
+    el.classList.add('visible');
+    i++;
+    observer.unobserve(el);
+
+    // Restore normal behavior (like card hover) after the animation ends
+    setTimeout(() => {
+      el.classList.remove('reveal', 'visible');
+      el.style.transitionDelay = '';
+    }, 2500);
   });
 }, { threshold: 0.15 });
 
-revealItems.forEach(item => observer.observe(item));
+targets.forEach(el => observer.observe(el));
