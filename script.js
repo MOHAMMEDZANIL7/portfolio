@@ -97,3 +97,14 @@ function typeEffect() {
 }
 
 if (typingEl) typeEffect();
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const nextBtn = gallery.querySelector('.slide-btn.next');
+  let paused = false;
+
+  gallery.addEventListener('mouseenter', () => paused = true);
+  gallery.addEventListener('mouseleave', () => paused = false);
+
+  setInterval(() => {
+    if (!paused && nextBtn) nextBtn.click();
+  }, 4000);
+});
