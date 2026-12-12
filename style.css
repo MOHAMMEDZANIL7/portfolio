@@ -142,3 +142,19 @@ body.dark .contact-form textarea {
   color: #eee;
   border-color: #333;
 }
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-grid .card:nth-child(2) { transition-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
