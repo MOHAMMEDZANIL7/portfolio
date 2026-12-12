@@ -80,3 +80,11 @@ section { padding: 4rem 1.5rem; max-width: 900px; margin: auto; }
 }
 
 .edu-list span { color: #666; font-size: 0.95rem; }
+@media (max-width: 600px) {
+  nav { flex-wrap: wrap; gap: 0.8rem 1.2rem; padding: 0.8rem; }
+  section { padding: 3rem 1rem; }
+  #hero { padding-top: 4rem; }
+  #hero h1 { font-size: 1.8rem; }
+  .edu-list li { flex-direction: column; gap: 0.2rem; }
+  .links { flex-wrap: wrap; }
+}
