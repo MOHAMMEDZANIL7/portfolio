@@ -472,3 +472,18 @@ section a { color: #22d3ee; }
 #back-to-top:hover { background: #67e8f9; }
 
 ::selection { background: #22d3ee; color: #0a192f; }
+.typing-line {
+  min-height: 1.8rem;
+  color: #22d3ee !important;
+  font-weight: 500;
+}
+
+.cursor {
+  margin-left: 2px;
+  color: #22d3ee;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
