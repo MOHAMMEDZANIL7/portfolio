@@ -43,3 +43,21 @@ section { padding: 4rem 1.5rem; max-width: 900px; margin: auto; }
 .card:hover { transform: translateY(-4px); }
 .links { display: flex; gap: 1.5rem; margin-top: 1rem; }
 .links a { color: #4f46e5; font-weight: 500; }
+#skills h3 { margin-top: 1.5rem; font-size: 1.1rem; }
+
+.skill-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.skill-list li {
+  padding: 0.4rem 0.9rem;
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
