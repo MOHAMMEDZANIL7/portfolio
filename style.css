@@ -61,3 +61,11 @@ section { padding: 4rem 1.5rem; max-width: 900px; margin: auto; }
   font-size: 0.95rem;
   font-weight: 500;
 }
+.tech {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4f46e5;
+}
+
+.card a { display: inline-block; margin-top: 0.8rem; color: #4f46e5; font-weight: 500; }
