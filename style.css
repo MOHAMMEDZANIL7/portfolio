@@ -69,3 +69,14 @@ section { padding: 4rem 1.5rem; max-width: 900px; margin: auto; }
 }
 
 .card a { display: inline-block; margin-top: 0.8rem; color: #4f46e5; font-weight: 500; }
+.edu-list { list-style: none; margin-top: 1rem; }
+
+.edu-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.edu-list span { color: #666; font-size: 0.95rem; }
