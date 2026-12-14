@@ -5,7 +5,7 @@ toggle.addEventListener('click', () => {
   toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
 });
 const targets = document.querySelectorAll(
-  '#hero h1, #hero p, section h2, section > h3, section > p, .card, .skill-list li, .edu-list li, .contact-form'
+  '#hero .hero-photo, #hero h1, #hero p, .hero-buttons, section h2, section > h3, section > p, .card, .skill-list li, .edu-list li, .contact-form'
 );
 
 targets.forEach(el => el.classList.add('reveal'));
@@ -13,20 +13,20 @@ targets.forEach(el => el.classList.add('reveal'));
 const observer = new IntersectionObserver((entries) => {
   let i = 0;
   entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
     const el = entry.target;
-    el.style.transitionDelay = `${Math.min(i * 0.12, 0.9)}s`;
-    el.classList.add('visible');
-    i++;
-    observer.unobserve(el);
-
-    // Restore normal behavior (like card hover) after the animation ends
-    setTimeout(() => {
-      el.classList.remove('reveal', 'visible');
-      el.style.transitionDelay = '';
-    }, 3500);
+    if (entry.isIntersecting) {
+      el.style.transitionDelay = `${Math.min(i * 0.12, 0.8)}s`;
+      el.classList.remove('above');
+      el.classList.add('visible');
+      i++;
+    } else {
+      el.style.transitionDelay = '0s';
+      el.classList.remove('visible');
+      // Items leaving at the top will flow back in from above
+      el.classList.toggle('above', entry.boundingClientRect.top < 0);
+    }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
 targets.forEach(el => observer.observe(el));
 document.querySelectorAll('.gallery').forEach(gallery => {
