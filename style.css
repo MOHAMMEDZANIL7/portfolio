@@ -714,3 +714,19 @@ nav a,
 }
 
 nav a { font-size: 0.9rem; }
+/* ===== IT theme ===== */
+body {
+  background-image:
+    radial-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 56px 56px, 56px 56px;
+  background-attachment: fixed;
+}
+
+section h2::before {
+  content: "> ";
+  color: #22d3ee;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 600;
+}
