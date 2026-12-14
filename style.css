@@ -638,3 +638,43 @@ section a { color: #22d3ee; }
   .timeline-item::before { left: -2.6rem; width: 28px; height: 28px; }
   .timeline::before { left: 12px; }
 }
+.site-footer {
+  margin-top: 4rem;
+  padding: 3rem 1.5rem 2rem;
+  text-align: center;
+  background: #06101f;
+  border-top: 1px solid #233554;
+}
+
+.footer-name {
+  font-size: 1.8rem;
+  background: linear-gradient(90deg, #ffffff, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.footer-icons a {
+  padding: 0.5rem 1.4rem;
+  color: #ccd6f6;
+  text-decoration: none;
+  border: 1px solid #233554;
+  border-radius: 999px;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.footer-icons a:hover {
+  color: #22d3ee;
+  border-color: #22d3ee;
+  transform: translateY(-3px);
+}
+
+.footer-copy { color: #8892b0; font-size: 0.9rem; }
