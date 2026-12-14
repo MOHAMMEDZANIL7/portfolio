@@ -689,3 +689,28 @@ section a { color: #22d3ee; }
 }
 
 .footer-icons svg { width: 22px; height: 22px; }
+/* ===== Fonts ===== */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+#hero h1 { font-weight: 700; }
+
+nav a,
+.typing-line,
+.timeline-date,
+.skill-list li,
+.card .tech,
+.btn,
+.contact-form button,
+.footer-copy,
+.kb-banner small {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+nav a { font-size: 0.9rem; }
