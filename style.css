@@ -528,3 +528,19 @@ section a { color: #22d3ee; }
   background: rgba(34, 211, 238, 0.12);
   box-shadow: 0 8px 20px rgba(34, 211, 238, 0.2);
 }
+.kb-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 220px;
+  margin: 1rem 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(59, 130, 246, 0.18));
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.kb-banner span { font-size: 3rem; }
+.kb-banner strong { color: #e6f1ff; font-size: 1.1rem; }
+.kb-banner small { color: #8892b0; }
